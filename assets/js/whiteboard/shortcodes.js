@@ -83,7 +83,7 @@ const format = (f, ...args) => {
 };
 
 const REGEX_PATTERNS = {
-    ATTRS: /(\s+([a-z0-9\-_]+|([a-z0-9\-_]+)\s*=\s*([a-z0-9\-_]+|\d+\.\d+|'[^']*'|"[^"]*")))*/,
+    ATTRS: /(\s+([a-z0-9\-_]+|([a-z0-9\-_]+)\s*=\s*([a-z0-9\-_]+|\d+\.\d+|https?:\/\/[^\s'"\]]+|'[^']*'|"[^"]*")))*/,
     SLASH: /\s*\/?\s*/,
     OPEN: /\[\s*%s/,
     RIGHT_BRACKET: '\\]',
@@ -205,13 +205,13 @@ function buildShortcodes(markedLib, shortcode) {
         },
         {
             name: 'Youtube',
-            handler: (_element, options) => {
-                const id = youtubeIdFrom(options.id || options.src || '');
+            handler: (element, options) => {
+                const id = youtubeIdFrom(options.id || options.src || options.videoid || element || '');
                 const title = options.title ? options.title : '';
                 const width = options.width ? options.width : '480';
                 const height = options.height ? options.height : '320';
                 return id
-                    ? `<wb-youtube id="${escapeHtmlAttribute(id)}" title="${escapeHtmlAttribute(title)}" width="${escapeHtmlAttribute(width)}" height="${escapeHtmlAttribute(height)}"></wb-youtube>`
+                    ? `<wb-youtube videoid="${escapeHtmlAttribute(id)}" title="${escapeHtmlAttribute(title)}" width="${escapeHtmlAttribute(width)}" height="${escapeHtmlAttribute(height)}"></wb-youtube>`
                     : 'Id not found';
             }
         },
@@ -224,7 +224,7 @@ function buildShortcodes(markedLib, shortcode) {
                 const width = options.width ? options.width : '480';
                 const height = options.height ? options.height : '320';
                 if (youtubeId) {
-                    return `<wb-youtube id="${escapeHtmlAttribute(youtubeId)}" title="${escapeHtmlAttribute(title)}" width="${escapeHtmlAttribute(width)}" height="${escapeHtmlAttribute(height)}"></wb-youtube>`;
+                    return `<wb-youtube videoid="${escapeHtmlAttribute(youtubeId)}" title="${escapeHtmlAttribute(title)}" width="${escapeHtmlAttribute(width)}" height="${escapeHtmlAttribute(height)}"></wb-youtube>`;
                 }
                 const src = resolveHtmlIframeSrc(rawSrc);
                 return src
@@ -519,6 +519,14 @@ function buildShortcodes(markedLib, shortcode) {
     ];
 }
 
+const embedBareYoutubeUrls = (text) => String(text || '').replace(
+    /(^|\n)(\s*)((?:https?:\/\/)?(?:www\.)?(?:youtube\.com|m\.youtube\.com|music\.youtube\.com|youtube-nocookie\.com|youtu\.be)\/[^\s]+)(?=\s|$)/gi,
+    (match, lead, space, url) => {
+        const clean = url.replace(/[),.;]+$/g, '');
+        return youtubeIdFrom(clean) ? `${lead}${space}[Youtube id='${clean}']` : match;
+    }
+);
+
 export function createMarkdownRenderer(markedLib) {
     const shortcode = new ShortCode();
     const definitions = buildShortcodes(markedLib, shortcode);
@@ -532,7 +540,7 @@ export function createMarkdownRenderer(markedLib) {
     });
 
     return function markdownToHtml(txt) {
-        const text = String(txt || '').trim();
+        const text = embedBareYoutubeUrls(String(txt || '').trim());
         const rendered = shortcode.parse(text);
         return markedLib.parse(rendered);
     };

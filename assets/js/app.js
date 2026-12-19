@@ -509,11 +509,12 @@ function renderShortcodesModal() {
     const btn = e.target.closest('[data-i]');
     if (!btn) return;
     const template = visible[Number(btn.dataset.i)];
+    const media = /Youtube|Iframe|Video/i.test(`${template.title || ''} ${template.content || ''}`);
     state.engine?.createCardFromTemplate({
       x: 120,
       y: 120,
-      width: 340,
-      height: 180,
+      width: media ? 480 : 340,
+      height: media ? 320 : 180,
       title: template.title || 'Shortcode',
       content: template.content || '',
     });

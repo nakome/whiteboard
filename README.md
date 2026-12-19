@@ -551,7 +551,7 @@ El selector de archivos del modal pagina de 12 en 12 y permite buscar.
 - Un `.html` se abre en `index.php?r=html&path=archivo.html`.
 - En una tarjeta: `[Iframe src='archivo.html' width='480' height='320']`.
 - Una página web externa: `[Iframe src='https://example.com' width='480' height='320']`. Si esa web bloquea iframes, no se verá dentro de la tarjeta.
-- Un vídeo de YouTube: `[Youtube id='https://www.youtube.com/watch?v=…']` o `[Iframe src='https://youtu.be/…']`.
+- Un vídeo de YouTube: pega la URL en la tarjeta, o usa `[Youtube id='https://www.youtube.com/watch?v=…']` / `[Iframe src='https://youtu.be/…']`. Se ve la miniatura y el iframe carga al pulsar play.
 - El iframe interno va con `sandbox="allow-scripts allow-forms allow-modals"` y **sin** `allow-same-origin`, así no toca la sesión ni el `localStorage` de la pizarra.
 - `localStorage` y `sessionStorage` del HTML se guardan aparte, con clave `pizarra-html:…`.
 - En un enlace compartido, el HTML solo se sirve si su ruta aparece en el contenido de ese tablero.

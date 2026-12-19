@@ -31,6 +31,7 @@ if (!is_dir(UPLOAD_DIR)) {
 
 session_name('PIZARRA_SID');
 session_start();
+header('Referrer-Policy: strict-origin-when-cross-origin');
 
 db_init();
 auth_ensure_csrf();
@@ -161,6 +162,7 @@ class Html
     {
         $inner = self::tag('meta', '', ['charset' => 'UTF-8']);
         $inner .= self::tag('meta', '', ['name' => 'viewport', 'content' => 'width=device-width, initial-scale=1.0']);
+        $inner .= self::tag('meta', '', ['name' => 'referrer', 'content' => 'strict-origin-when-cross-origin']);
         $inner .= self::text('title', $title);
         foreach ($css as $src) {
             $inner .= self::assets('css', (string) $src);

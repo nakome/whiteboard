@@ -41,8 +41,14 @@ export function youtubeIdFrom(value) {
     if (!raw) return '';
     if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
 
+    const candidate = /^[a-z][a-z0-9+.-]*:/i.test(raw) ? raw : (
+        /^(www\.)?(youtube\.com|m\.youtube\.com|music\.youtube\.com|youtube-nocookie\.com|youtu\.be)\//i.test(raw)
+            ? `https://${raw}`
+            : raw
+    );
+
     try {
-        const url = new URL(raw);
+        const url = new URL(candidate);
         const host = url.hostname.replace(/^www\./i, '').toLowerCase();
         let id = '';
         if (host === 'youtu.be') {

@@ -19,7 +19,7 @@ export const SHORTCODE_AI_GUIDE = [
   "- Matrix: [Matrix title='Prioridad']\\nquick_wins|major_projects|fill_ins|thankless_tasks | texto\\n[/Matrix]",
   "- Layout: [Columns num=2|3]...[/Columns], [Justify|Center|Right]...[/Justify|Center|Right], [Divider num=1]",
   "- Boxes: [Boxes][Box num=3]...[/Box][/Boxes]",
-  "- Media: [Youtube id='ID o URL'], [Video src='...' controls=true], [Audio src='...'], [Iframe src='https://...' width='480' height='320']",
+  "- Media: pega una URL de YouTube, o [Youtube id='ID o URL'], [Video src='...' controls=true], [Audio src='...'], [Iframe src='https://...' width='480' height='320']",
   "- HTML propio: sube un .html al gestor y usa [Iframe src='archivo.html' width='480' height='320']",
 ].join('\n')
 
